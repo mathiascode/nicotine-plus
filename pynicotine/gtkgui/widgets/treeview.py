@@ -26,6 +26,9 @@ from pynicotine.gtkgui.widgets.theme import FILE_TYPE_ICON_LABELS
 from pynicotine.gtkgui.widgets.theme import SHARED_FOLDER_ICON_LABELS
 from pynicotine.gtkgui.widgets.theme import USER_STATUS_ICON_LABELS
 from pynicotine.gtkgui.widgets.theme import add_css_class
+from pynicotine.slskmessages import UserStatus
+from pynicotine.utils import humanize
+from pynicotine.utils import human_speed
 
 
 class TreeView:
@@ -714,6 +717,55 @@ class TreeView:
         self.widget.set_model(self.model)
 
     @staticmethod
+    def get_user_label(column, username):
+
+        output = ""
+        watched_user = core.users.watched.get(username)
+        status = core.users.statuses.get(username)
+        country_code = core.users.countries.get(username)
+
+        if status is not None:
+            if status == UserStatus.AWAY:
+                status_text = _("Away")
+
+            elif status == UserStatus.ONLINE:
+                status_text = _("Online")
+
+            else:
+                status_text = _("Offline")
+
+            output += _("%(username)s (%(status)s)") % {"username": username, "status": status_text} + "\n"
+        else:
+            output += username + "\n"
+
+        output += "\n" + _("Buddy: %(buddy)s") % {
+            "buddy": _("Yes") if username in core.buddies.users else _("No")
+        }
+        output += "\n" + _("Banned: %(banned)s") % {
+            "banned": _("Yes") if core.network_filter.is_user_banned(username) else _("No")
+        }
+        output += "\n" + _("Ignored: %(ignored)s") % {
+            "ignored": _("Yes") if core.network_filter.is_user_ignored(username) else _("No")
+        }
+        output += "\n" + _("Privileged: %(privileged)s") % {
+            "privileged": _("Yes") if username in core.users.privileged else _("No")
+        }
+
+        if watched_user is not None:
+            stats = watched_user.stats
+            speed = stats.upload_speed
+            output += "\n\n" + _("Files: %(num_files)s") % {"num_files": humanize(stats.num_files)}
+            output += "\n" + _("Folders: %(num_folders)s") % {"num_folders": humanize(stats.num_folders)}
+            output += "\n" + _("Speed: %(speed)s") % {"speed": human_speed(speed) if speed > 0 else _("Unknown")}
+
+        if country_code:
+            output += "\n" + _("Country: %(country)s") % {
+                "country": core.network_filter.COUNTRIES.get(country_code, _("Unknown"))
+            }
+
+        return output
+
+    @staticmethod
     def get_icon_label(column, icon_name, is_short_country_label=False):
 
         if column.id == "country":
@@ -1047,6 +1099,9 @@ class TreeView:
 
         if not isinstance(value, str):
             return False
+
+        if column.id == "user":
+            value = self.get_user_label(column, value)
 
         if column.type == "icon":
             value = self.get_icon_label(column, value)

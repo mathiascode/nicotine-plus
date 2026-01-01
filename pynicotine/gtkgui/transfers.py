@@ -143,7 +143,6 @@ class Transfers:
                     "column_type": "text",
                     "title": _("User"),
                     "width": 200,
-                    "tooltip_callback": self.on_username_tooltip,
                     "sensitive_column": "is_sensitive_data",
                     "text_underline_column": "username_underline_data"
                 },
