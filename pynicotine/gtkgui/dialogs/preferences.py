@@ -491,12 +491,6 @@ class DownloadsPage:
         else:
             use_speed_limit = "unlimited"
 
-        download_filters = []
-
-        for dfilter, iterator in self.filter_list_view.iterators.items():
-            enable_regex = self.filter_list_view.get_row_value(iterator, "regex")
-            download_filters.append([dfilter, not enable_regex])
-
         return {
             "transfers": {
                 "autoclear_downloads": self.autoclear_downloads_toggle.get_active(),
@@ -505,7 +499,13 @@ class DownloadsPage:
                 "incompletedir": self.incomplete_folder_button.get_path(),
                 "downloaddir": self.download_folder_button.get_path(),
                 "uploaddir": self.received_folder_button.get_path(),
-                "downloadfilters": download_filters,
+                "downloadfilters": [
+                    [
+                        dfilter,
+                        not self.filter_list_view.get_row_value(iterator, "regex")
+                    ]
+                    for dfilter, iterator in self.filter_list_view.iterators.items()
+                ],
                 "enablefilters": self.enable_filters_toggle.get_active(),
                 "use_download_speed_limit": use_speed_limit,
                 "downloadlimit": self.speed_spinner.get_value_as_int(),

@@ -811,13 +811,10 @@ class MainWindow(Window):
 
     def on_page_reordered(self, *_args):
 
-        page_ids = []
-
-        for i in range(self.notebook.get_n_pages()):
-            page = self.notebook.get_nth_page(i)
-            page_ids.append(page.id)
-
-        config.sections["ui"]["modes_order"] = page_ids
+        config.sections["ui"]["modes_order"] = [
+            self.notebook.get_nth_page(i).id
+            for i in range(self.notebook.get_n_pages())
+        ]
 
     def on_reopen_closed_tab(self, *_args):
         """Ctrl+Shift+T - reopen recently closed tab."""

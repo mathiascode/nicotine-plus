@@ -217,11 +217,10 @@ class NowPlaying:
                 cancellable=None
             )
             names = dbus_proxy.ListNames()
-            players = []
-
-            for name in names:
-                if name.startswith(dbus_mpris_service):
-                    players.append(name[len(dbus_mpris_service):])
+            players = [
+                name[len(dbus_mpris_service):]
+                for name in names if name.startswith(dbus_mpris_service)
+            ]
 
             if not players:
                 log.add(_("MPRIS: Could not find a suitable MPRIS player"), title=_("Now Playing Error"))

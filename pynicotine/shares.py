@@ -1236,13 +1236,14 @@ class Shares:
     def check_shares_available(self):
 
         share_groups = self.get_shared_folders()
-        unavailable_shares = []
-
-        for share in share_groups:
-            for virtual_name, folder_path, *_unused in share:
-                if not os.access(encode_path(folder_path), os.R_OK):
-                    unavailable_shares.append((virtual_name, folder_path))
-
+        unavailable_shares = [
+            (
+                virtual_name,
+                folder_path
+            )
+            for share in share_groups for virtual_name, folder_path, *_unused in share
+            if not os.access(encode_path(folder_path), os.R_OK)
+        ]
         return unavailable_shares
 
     def start_rescan_daily_timer(self) -> None:

@@ -256,10 +256,8 @@ class Buddies:
         if not self._allow_saving_buddies:
             return
 
-        user_rows = []
-
-        for username, user_data in self.users.items():
-            user_rows.append([
+        config.sections["server"]["userlist"] = [
+            [
                 username,
                 user_data.note,
                 user_data.notify_status,
@@ -267,9 +265,9 @@ class Buddies:
                 user_data.is_trusted,
                 user_data.last_seen,
                 user_data.country
-            ])
-
-        config.sections["server"]["userlist"] = user_rows
+            ]
+            for username, user_data in self.users.items()
+        ]
         config.write_configuration()
 
     def _user_status(self, msg: GetUserStatus) -> None:

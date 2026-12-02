@@ -880,17 +880,14 @@ class Uploads(Transfers):
         else:
             status = TransferRejectReason.BANNED
 
-        removed_uploads = []
-
-        for uploads in (
-            self.active_users.get(username, {}),
-            self.queued_users.get(username, {}),
-            self.failed_users.get(username, {})
-        ):
-            for upload in uploads.values():
-                removed_uploads.append(upload)
-
-        self.clear_uploads(uploads=removed_uploads, denied_message=status)
+        self.clear_uploads(
+            uploads=[
+                *self.active_users.get(username, {}).values(),
+                *self.queued_users.get(username, {}).values(),
+                *self.failed_users.get(username, {}).values()
+            ],
+            denied_message=status
+        )
         self._check_upload_queue()
 
     def _peer_connection_error(

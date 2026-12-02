@@ -327,17 +327,9 @@ class Search:
             return
 
         search.custom_filters.clear()
-
-        search.custom_filters.append(filter_in)
-        search.custom_filters.append(filter_out)
-        search.custom_filters.append(size)
-        search.custom_filters.append(bitrate)
-        search.custom_filters.append(has_free_slot)
-        search.custom_filters.append(country)
-        search.custom_filters.append(file_type)
-        search.custom_filters.append(length)
-        search.custom_filters.append(is_public)
-
+        search.custom_filters.extend(
+            (filter_in, filter_out, size, bitrate, has_free_slot, country, file_type, length, is_public)
+        )
         search.filter_mode = ResultFilterMode.CUSTOM
 
         events.emit("update-wish-filters", wish)

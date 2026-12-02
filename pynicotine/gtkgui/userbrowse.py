@@ -879,12 +879,12 @@ class UserBrowse:
         if not self.query:
             return
 
-        result_files = []
+        result_files = [
+            iterator
+            for filepath, iterator in self.file_list_view.iterators.items()
+            if self.query in filepath.lower()
+        ]
         found_first_match = False
-
-        for filepath, iterator in self.file_list_view.iterators.items():
-            if self.query in filepath.lower():
-                result_files.append(iterator)
 
         self.file_list_view.unselect_all_rows()
 

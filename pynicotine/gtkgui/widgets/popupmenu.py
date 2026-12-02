@@ -251,8 +251,7 @@ class PopupMenu:
             submenu.update_model()
 
     def add_items(self, *items):
-        for item in items:
-            self.pending_items.append(item)
+        self.pending_items.extend(items)
 
     def clear(self):
 

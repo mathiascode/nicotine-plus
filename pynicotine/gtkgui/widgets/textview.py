@@ -183,12 +183,14 @@ class TextView:
     def add_line(self, message, prepend=False, timestamp_format=None):
         """Append or prepend a new line of unformatted text."""
 
-        line = []
-
         if timestamp_format:
             # Create new timestamped string (use current localtime)
-            line.append((time.strftime(timestamp_format, time.localtime()), None))
-            line.append((" ", None))
+            line = [
+                (time.strftime(timestamp_format, time.localtime()), None),
+                (" ", None)
+            ]
+        else:
+            line = []
 
         # Highlight urls, if found and tag them
         line.extend(self._generate_hypertext(message))
