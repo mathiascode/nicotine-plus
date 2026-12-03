@@ -1423,7 +1423,7 @@ class Search:
         for _filter_value, h_filter_value in self.filters.values():
             filters.append(h_filter_value)
 
-        core.search.update_wish_filters(self.text, *filters)
+        core.search.set_wish_filters(self.text, *filters)
 
         self.store_filters_button.set_sensitive(False)
 
