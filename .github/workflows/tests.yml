@@ -73,7 +73,7 @@ jobs:
           apt-get -y install autopkgtest
 
       - name: Run autopkgtest
-        run: autopkgtest . -- null
+        run: autopkgtest . -- null --fake-capability revert
 
   fedora:
     timeout-minutes: 15
