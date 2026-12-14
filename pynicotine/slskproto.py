@@ -581,7 +581,7 @@ class NetworkThread(Thread):
 
         log.add_debug("Local IP address: %s", ip_address)
         log.add_debug("Maximum number of concurrent connections (sockets): %s", self.MAX_SOCKETS)
-        log.add(_("Listening on port: %i"), self._listen_port)
+        log.add(_("Listening on port: %s"), self._listen_port)
         return True
 
     # Connections #

@@ -72,19 +72,19 @@ class PortChecker(Popover):
         if is_successful is None:
             icon_name = "dialog-question-symbolic"
             css_class = None
-            status = _("Port %i (TCP) status unknown") % port
+            status = _("Port %s (TCP) status unknown") % port
             description = _("Cannot check connection status")
 
         elif is_successful:
             icon_name = "object-select-symbolic"
             css_class = "success"
-            status = _("Port %i (TCP) is open") % port
+            status = _("Port %s (TCP) is open") % port
             description = _("Most users can connect to you")
 
         else:
             icon_name = "dialog-warning-symbolic"
             css_class = "warning"
-            status = _("Port %i (TCP) is closed") % port
+            status = _("Port %s (TCP) is closed") % port
             description = _("You can only connect to a few users. Ensure the port is forwarded "
                             "and your device's firewall is not blocking it.")
 

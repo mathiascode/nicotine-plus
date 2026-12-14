@@ -304,6 +304,7 @@ setup(
             "packages": INCLUDED_MODULES,
             "excludes": EXCLUDED_MODULES,
             "include_files": include_files,
+            "include_frozen_modules": True,
             "zip_include_packages": ZIP_INCLUDE_PACKAGES,
             "zip_exclude_packages": [MODULE_NAME],
             "optimize": 2

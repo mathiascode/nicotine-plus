@@ -932,7 +932,7 @@ class TreeView:
             title = column.get_title()
 
             if not title:
-                title = _("Column #%i") % column_num
+                title = _("Column #%(num)s") % {"num": column_num}
 
             menu.add_items(
                 ("$" + title, None)

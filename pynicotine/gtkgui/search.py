@@ -1338,7 +1338,7 @@ class Search:
     def update_result_filters_label(self):
 
         if self.num_enabled_filters > 0:
-            label = _("_Result Filters [%d]") % self.num_enabled_filters
+            label = _("_Result Filters [%(num)s]") % {"num": self.num_enabled_filters}
         else:
             label = _("_Result Filters")
 

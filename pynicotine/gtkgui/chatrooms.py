@@ -1434,7 +1434,7 @@ class ChatRoom:
         num_unread_messages = len(self.unread_room_wall_users)
 
         if num_unread_messages > 0:
-            label = _("R_oom Wall [%d]") % num_unread_messages
+            label = _("R_oom Wall [%(num)s]") % {"num": num_unread_messages}
             tooltip_text = ngettext("%(num)s Unread Message", "%(num)s Unread Messages", num_unread_messages) % {
                 "num": num_unread_messages
             }
